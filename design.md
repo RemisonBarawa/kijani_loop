@@ -50,26 +50,3 @@ The local MVP uses `WasteCategory`, `PickupRequest`, `CollectionStatus`, `Reward
 ## Accessibility and Language
 
 All key labels use English with compact Swahili assistance where useful (for example, “Request pickup / Omba uchukuzi”). The app must keep system feedback visible in text, avoid color-only status meaning, use clear sentence case, and expose high-contrast buttons against the Mist background.
-
-## Collection Verification and Payout Extension
-
-The pickup detail screen now becomes the audit record for the physical handoff. When an assigned collector taps **Complete collection**, the app opens a concise verification sheet. The collector takes a photo or selects one from the device library, records the measured kilograms from the scale, and reviews the recalculated KES value before submitting. The resulting photo, verified weight, value, actor, and time appear in the pickup timeline. The completion action remains disabled until both a proof photo and a positive measured weight are present.
-
-The settlement ledger separates collection prompts from B2C disbursements. A verified collection may create an eligible payout for a citizen or recycler; the operator sees recipient, phone, amount, and a clear M-Pesa status. Server-held payout credentials are never displayed in the mobile interface. Administrators can only see a non-sensitive readiness state and the configured short code.
-
-## Constrained Route Planning
-
-The Routes screen gains an **Optimize route** action. It presents a compact planning summary above the ordered stops, including expected travel minutes, planned collection load, remaining carrying capacity, and deferred stops. A stop is included only when its estimated weight fits the collector’s capacity and its expected travel time fits the route budget. After a collector records a verified weight, the displayed capacity reserve is recalculated so the next stop can be reassessed.
-
-| Extended screen | New content and functionality | Key layout decisions |
-| --- | --- | --- |
-| Pickup Detail | Proof thumbnail, verified kilograms, verified KES value, evidence event timeline, payout eligibility | Evidence card follows the status summary; collector completion action remains within thumb reach at the bottom. |
-| Collection Verification | Camera/library source, image preview, verified-weight field, calculated value and review action | One-column sheet with photo first, a large numeric weight field second, and a single fixed primary action. |
-| Settlements | Recipient role, payout direction, M-Pesa B2C status, receipt or review explanation | Ledger rows use plain-language state labels; payouts require an explicit review before initiation. |
-| Routes | Optimize action, travel minutes, capacity reserve, ordered stops, deferred stop count | Route summary precedes the stop list; capacity warnings use Clay plus clear explanatory text. |
-
-| Extended user flow | Steps |
-| --- | --- |
-| Verify a collection | Routes or Pickup Detail → Complete collection → take/select proof photo → enter scale weight → review value → submit verified record → pickup timeline and eligibility update. |
-| Disburse verified value | Settlements → open eligible payout → confirm recipient and KES amount → send M-Pesa payout → observe initiated, confirmed, failed, or manual-review result. |
-| Plan a constrained route | Routes → Optimize route → review ordered stops, capacity reserve, and travel time → start the route → verify each completed pickup to refresh available capacity. |

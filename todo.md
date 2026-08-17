@@ -17,3 +17,9 @@
 - [x] Add an interactive collector logistics map with pickup markers and route context
 - [x] Add a mobile-money settlement ledger and payment-intent workflow with a secure provider adapter boundary
 - [x] Configure live mobile-money credentials and callback verification readiness after validating the non-financial provider OAuth flow
+- [x] Add proof-of-collection photo capture/upload, verified weight confirmation, and auditable collection evidence
+- [x] Add M-Pesa B2C payout credential support, payout requests, and disbursement ledger outcomes
+- [x] Add travel-time and collector-capacity-aware route optimization with transparent planning metrics
+- [ ] Re-run the external Daraja OAuth smoke test when the sandbox endpoint is reachable
+- [ ] Push the validated refined Kijani Loop project to the user’s GitHub repository
+- [ ] Replace the conflicting GitHub operational migration and code with the approved current project model
