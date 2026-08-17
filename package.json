@@ -1,5 +1,5 @@
 {
-  "name": "app-template",
+  "name": "kijani-loop",
   "version": "1.0.0",
   "private": true,
   "main": "expo-router/entry",
@@ -16,7 +16,9 @@
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "qr": "node scripts/generate_qr.mjs"
+    "qr": "node scripts/generate_qr.mjs",
+    "export:web": "expo export --platform web",
+    "verify": "pnpm check && pnpm lint && pnpm test && pnpm build"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",

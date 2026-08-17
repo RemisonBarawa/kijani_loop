@@ -6,6 +6,7 @@ import { userRoles, type UserRole } from "../drizzle/schema";
 import * as db from "./db";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import { systemRouter } from "./_core/systemRouter";
 import { sdk } from "./_core/sdk";
 import { storagePut } from "./storage";
 import { sendVerificationSms } from "./integrations/africas-talking";

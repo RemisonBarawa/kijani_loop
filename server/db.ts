@@ -1,5 +1,5 @@
 import { and, desc, eq, gt, isNull, or, type InferSelectModel } from "drizzle-orm";
-import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
+import { drizzle } from "drizzle-orm/mysql2";
 import {
   addresses,
   collectionProofs,
@@ -230,7 +230,7 @@ export async function recordCollectionVerification(input: {
   proof: { storageKey: string; proofUrl: string; contentType: string; capturedAt?: Date };
 }) {
   const db = await requireDb();
-  await db.transaction(async (tx: MySql2Database) => {
+  await db.transaction(async (tx) => {
     await tx.insert(collectionProofs).values({
       pickupId: input.pickupId,
       uploadedByUserId: input.verifiedByUserId,
@@ -301,7 +301,7 @@ export async function saveRoutePlan(input: {
   stops: Array<{ pickupId: number; routeOrder: number; plannedWeightKg: number; legTravelMinutes: number }>;
 }) {
   const db = await requireDb();
-  await db.transaction(async (tx: MySql2Database) => {
+  await db.transaction(async (tx) => {
     await tx.update(routePlans).set({ status: "superseded" }).where(and(eq(routePlans.collectorUserId, input.collectorUserId), eq(routePlans.status, "active")));
     const result = await tx.insert(routePlans).values({
       collectorUserId: input.collectorUserId,

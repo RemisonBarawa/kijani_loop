@@ -45,7 +45,7 @@ export default function RootLayout() {
     return { ...metrics, insets: { ...metrics.insets, top: Math.max(metrics.insets.top, 16), bottom: Math.max(metrics.insets.bottom, 12) } };
   }, [initialInsets, initialFrame]);
 
-  const content = <GestureHandlerRootView style={{ flex: 1 }}><trpc.Provider client={trpcClient} queryClient={queryClient}><QueryClientProvider client={queryClient}><CircularProvider><Stack screenOptions={{ headerShown: false }}><Stack.Screen name="(tabs)" /><Stack.Screen name="sign-in" /><Stack.Screen name="settlements" /><Stack.Screen name="request-pickup" /><Stack.Screen name="pickup/[id]" /><Stack.Screen name="oauth/callback" /></Stack><StatusBar style="dark" /></CircularProvider></QueryClientProvider></trpc.Provider></GestureHandlerRootView>;
+  const content = <GestureHandlerRootView style={{ flex: 1 }}><trpc.Provider client={trpcClient} queryClient={queryClient}><QueryClientProvider client={queryClient}><CircularProvider><Stack screenOptions={{ headerShown: false }}><Stack.Screen name="(tabs)" /><Stack.Screen name="sign-in" /><Stack.Screen name="settlements" /><Stack.Screen name="request-pickup" /><Stack.Screen name="pickup/[id]" /><Stack.Screen name="pickup/[id]/verify" /><Stack.Screen name="oauth/callback" /></Stack><StatusBar style="dark" /></CircularProvider></QueryClientProvider></trpc.Provider></GestureHandlerRootView>;
 
   return <ThemeProvider><SafeAreaProvider initialMetrics={providerInitialMetrics}>{Platform.OS === "web" ? <SafeAreaFrameContext.Provider value={frame}><SafeAreaInsetsContext.Provider value={insets}>{content}</SafeAreaInsetsContext.Provider></SafeAreaFrameContext.Provider> : content}</SafeAreaProvider></ThemeProvider>;
 }

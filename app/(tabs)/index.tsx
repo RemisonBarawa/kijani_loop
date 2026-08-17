@@ -1,15 +1,29 @@
-import { router } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useRouter } from "expo-router";
 
 import { OutlineButton, palette, Pill, PrimaryButton, Section } from "@/components/kijani-ui";
 import { ScreenContainer } from "@/components/screen-container";
 import { useCircular } from "@/lib/circular-context";
 import { useAuth } from "@/hooks/use-auth";
+import { trpc } from "@/lib/trpc";
 
 export default function Home() {
-  const { active, totalPoints, pickups } = useCircular();
+  const router = useRouter();
+  const { active: localActive, totalPoints: localTotalPoints, pickups: localPickups } = useCircular();
   const { user, isAuthenticated } = useAuth();
-  const completed = pickups.filter((item) => item.status === "Collected").length;
+  const serverPickups = trpc.pickups.list.useQuery(undefined, { enabled: isAuthenticated });
+  const remoteActive = serverPickups.data?.find((item) => item.status !== "collected" && item.status !== "cancelled");
+  const active = remoteActive
+    ? { id: remoteActive.id, status: remoteActive.status.replace("_", " "), collector: remoteActive.collectorName ?? "Matching nearby collector", category: remoteActive.materialType, weightKg: remoteActive.verifiedWeightKg ?? remoteActive.estimatedWeightKg, eta: remoteActive.status === "en_route" ? "On the way" : remoteActive.status === "assigned" ? "Assigned" : "Update shortly" }
+    : serverPickups.data
+      ? undefined
+      : localActive;
+  const totalPoints = serverPickups.data
+    ? serverPickups.data.filter((item) => item.status === "collected").reduce((total, item) => total + item.rewardPoints, 0)
+    : localTotalPoints;
+  const completed = serverPickups.data
+    ? serverPickups.data.filter((item) => item.status === "collected").length
+    : localPickups.filter((item) => item.status === "Collected").length;
 
   return (
     <ScreenContainer containerClassName="bg-[#F4F7F3]" className="bg-[#F4F7F3]">

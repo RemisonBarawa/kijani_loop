@@ -4,7 +4,7 @@ import type { ExpoConfig } from "expo/config";
 const rawBundleId = "com.app.specmobileapp";
 const bundleId = rawBundleId.replace(/[-_]/g, ".").replace(/[^a-zA-Z0-9.]/g, "").replace(/\.+/g, ".").replace(/^\.+|\.+$/g, "").toLowerCase().split(".").map((segment) => /^[a-zA-Z]/.test(segment) ? segment : `x${segment}`).join(".") || "space.manus.app";
 const timestamp = bundleId.split(".").pop()?.replace(/^t/, "") ?? "";
-const env = { appName: "Kijani Loop", appSlug: "spec-mobile-app", logoUrl: "/manus-storage/kijani-loop-icon_4710671a.png", scheme: `manus${timestamp}`, iosBundleId: bundleId, androidPackage: bundleId };
+const env = { appName: "Kijani Loop", appSlug: "kijani-loop", logoUrl: "/manus-storage/kijani-loop-icon_4710671a.png", scheme: `manus${timestamp}`, iosBundleId: bundleId, androidPackage: bundleId };
 
 const config: ExpoConfig = {
   name: env.appName,
